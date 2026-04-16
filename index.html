@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rioolno — Dé specialist in rioolproblemen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a5cff;
+    --blue-light: #3d7aff;
+    --cyan: #00d4ff;
+    --surface: #f4f6fa;
+    --border: rgba(10,22,40,0.1);
+    --text: #0a1628;
+    --muted: #5a6a82;
+    --white: #ffffff;
+    --green: #00c48c;
+    --orange: #ff6b2b;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+  /* EMERGENCY BANNER */
+  .emergency-bar {
+    background: var(--orange);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    position: relative;
+    z-index: 100;
+  }
+  .emergency-bar a { color: white; font-weight: 700; text-decoration: none; }
+  .emergency-bar a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark {
+    width: 36px; height: 36px; background: var(--navy); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark svg { width: 20px; height: 20px; }
+  .logo-text { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); }
+  .logo-text span { color: var(--blue); }
+  .nav-links { display: flex; align-items: center; gap: 8px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+    padding: 8px 14px; border-radius: 8px; transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .lang-toggle {
+    display: flex; background: var(--surface); border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .lang-toggle button {
+    border: none; background: transparent; padding: 6px 12px; font-size: 12px;
+    font-weight: 600; cursor: pointer; color: var(--muted); font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .lang-toggle button.active { background: var(--navy); color: white; }
+  .btn-call {
+    background: var(--blue); color: white; border: none; border-radius: 10px;
+    padding: 10px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; text-decoration: none;
+    transition: all 0.2s; display: flex; align-items: center; gap: 7px;
+  }
+  .btn-call:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .nav-ham { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 90vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 32px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--white) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--white) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-glow {
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,92,255,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 700px; position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(26,92,255,0.2); border: 1px solid rgba(26,92,255,0.4);
+    border-radius: 100px; padding: 6px 16px; margin-bottom: 28px;
+  }
+  .hero-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1; transform:scale(1)} 50%{opacity:0.6; transform:scale(0.85)} }
+  .hero-badge span { font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 500; letter-spacing: 0.04em; }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 800; color: white; line-height: 1.05;
+    margin-bottom: 24px; letter-spacing: -0.02em;
+  }
+  .hero h1 .accent { color: var(--cyan); }
+  .hero p {
+    font-size: clamp(16px, 2vw, 19px); color: rgba(255,255,255,0.65);
+    line-height: 1.7; margin-bottom: 40px; max-width: 540px; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+  .btn-primary {
+    background: var(--blue); color: white; border: none; border-radius: 12px;
+    padding: 16px 28px; font-size: 15px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 9px;
+    transition: all 0.2s; letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,92,255,0.4); }
+  .btn-wa {
+    background: rgba(255,255,255,0.1); color: white;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 12px;
+    padding: 16px 28px; font-size: 15px; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 9px;
+    transition: all 0.2s;
+  }
+  .btn-wa:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: white; }
+  .stat-num span { color: var(--cyan); }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 400; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 20px 32px; display: flex; align-items: center; justify-content: center;
+    gap: 40px; flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; }
+  .trust-icon { font-size: 20px; }
+  .trust-text { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .trust-text strong { color: var(--text); }
+
+  /* SECTIONS */
+  section { padding: 80px 32px; }
+  .section-tag {
+    display: inline-block; background: rgba(26,92,255,0.08); color: var(--blue);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 16px;
+    border: 1px solid rgba(26,92,255,0.15);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800; color: var(--navy); line-height: 1.15;
+    letter-spacing: -0.02em; margin-bottom: 14px;
+  }
+  .section-sub { font-size: 17px; color: var(--muted); max-width: 520px; line-height: 1.6; font-weight: 300; margin-bottom: 48px; }
+
+  /* SERVICES */
+  .services-section { background: white; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px;
+  }
+  .service-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px 20px; text-align: center; transition: all 0.25s; cursor: default;
+  }
+  .service-card:hover {
+    background: var(--navy); border-color: var(--navy);
+    transform: translateY(-4px); box-shadow: 0 16px 40px rgba(10,22,40,0.15);
+  }
+  .service-card:hover .service-name { color: white; }
+  .service-card:hover .service-desc { color: rgba(255,255,255,0.6); }
+  .service-emoji { font-size: 32px; margin-bottom: 12px; display: block; }
+  .service-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .service-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* EXTRA SERVICES */
+  .extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 48px; }
+  .extra-card {
+    border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    display: flex; gap: 20px; align-items: flex-start; transition: all 0.25s;
+    background: white;
+  }
+  .extra-card:hover { border-color: var(--blue); box-shadow: 0 8px 32px rgba(26,92,255,0.1); transform: translateY(-2px); }
+  .extra-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(26,92,255,0.08); color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .extra-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .extra-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* PRICING */
+  .pricing-section { background: var(--navy); }
+  .pricing-section .section-title { color: white; }
+  .pricing-section .section-sub { color: rgba(255,255,255,0.5); }
+  .pricing-section .section-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.15); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .price-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 28px 24px;
+  }
+  .price-card.featured {
+    background: var(--blue); border-color: var(--blue);
+    box-shadow: 0 8px 32px rgba(26,92,255,0.4);
+  }
+  .price-label { font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 500; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .price-card.featured .price-label { color: rgba(255,255,255,0.8); }
+  .price-amount { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: white; margin-bottom: 4px; }
+  .price-amount small { font-size: 14px; font-weight: 400; opacity: 0.6; }
+  .price-note { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 12px; line-height: 1.5; }
+  .price-card.featured .price-note { color: rgba(255,255,255,0.75); }
+  .price-badge {
+    display: inline-block; background: rgba(255,255,255,0.2); color: white;
+    font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 100px;
+    margin-bottom: 16px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* AI FEATURE SECTION */
+  .ai-section { background: var(--surface); }
+  .ai-showcase {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 48px;
+  }
+  .ai-steps { display: flex; flex-direction: column; gap: 20px; }
+  .ai-step { display: flex; gap: 16px; align-items: flex-start; }
+  .ai-step-num {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--navy);
+    color: white; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .ai-step-body h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .ai-step-body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .ai-mockup {
+    background: white; border-radius: 20px; padding: 24px;
+    border: 1px solid var(--border); box-shadow: 0 16px 48px rgba(10,22,40,0.1);
+  }
+  .ai-mockup-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .ai-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .ai-mockup-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; }
+  .photo-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .photo-thumb {
+    aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px;
+    font-size: 10px; font-weight: 600; color: white; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .photo-thumb.before { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+  .photo-thumb.during { background: linear-gradient(135deg, #f39c12, #e67e22); }
+  .photo-thumb.after { background: linear-gradient(135deg, #27ae60, #229954); }
+  .photo-thumb-icon { font-size: 22px; }
+  .ai-typing {
+    background: var(--surface); border-radius: 10px; padding: 12px 14px;
+    font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 12px;
+    border-left: 3px solid var(--blue);
+  }
+  .ai-typing strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; }
+  .ai-share-btns { display: flex; gap: 8px; }
+  .ai-share-btn {
+    flex: 1; border-radius: 8px; padding: 10px; font-size: 12px; font-weight: 600;
+    border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .ai-share-btn.wa { background: #25d366; color: white; }
+  .ai-share-btn.em { background: var(--navy); color: white; }
+
+  /* REVIEWS */
+  .reviews-section { background: white; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .review-card {
+    border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    transition: all 0.25s;
+  }
+  .review-card:hover { border-color: var(--blue); box-shadow: 0 8px 32px rgba(26,92,255,0.08); }
+  .review-stars { color: #fbbf24; font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+  .review-text { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 10px; }
+  .review-avatar {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--navy);
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+  }
+  .review-name { font-size: 14px; font-weight: 600; }
+  .review-date { font-size: 12px; color: var(--muted); }
+
+  /* SERVICE AREA */
+  .area-section { background: var(--surface); }
+  .area-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .area-map {
+    background: white; border-radius: 20px; padding: 32px;
+    border: 1px solid var(--border); text-align: center;
+    box-shadow: 0 8px 32px rgba(10,22,40,0.08);
+  }
+  .area-map-visual {
+    width: 100%; height: 200px; background: linear-gradient(135deg, #e8f0fe, #d2e3fc);
+    border-radius: 12px; margin-bottom: 20px; display: flex; align-items: center;
+    justify-content: center; font-size: 48px; border: 1px solid var(--border);
+  }
+  .area-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .area-tag {
+    background: var(--navy); color: white; font-size: 12px; font-weight: 600;
+    padding: 6px 14px; border-radius: 100px;
+  }
+  .area-list { display: flex; flex-direction: column; gap: 14px; }
+  .area-item { display: flex; align-items: center; gap: 12px; }
+  .area-check {
+    width: 24px; height: 24px; border-radius: 6px; background: rgba(0,196,140,0.1);
+    color: var(--green); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .area-item-text { font-size: 15px; font-weight: 500; }
+
+  /* CONTACT */
+  .contact-section { background: white; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+  .contact-info-item { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-info-icon {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--surface);
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px;
+    flex-shrink: 0;
+  }
+  .contact-info-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .contact-info-value { font-size: 16px; font-weight: 500; color: var(--text); }
+  .contact-info-value a { color: var(--blue); text-decoration: none; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 12px; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: 0.07em; }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px;
+    font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text);
+    background: var(--surface); outline: none; transition: all 0.2s;
+    width: 100%;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--blue); background: white; box-shadow: 0 0 0 3px rgba(26,92,255,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .urgency-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .urgency-btn {
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px;
+    font-size: 13px; font-weight: 500; background: var(--surface);
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .urgency-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+  .btn-submit {
+    background: var(--blue); color: white; border: none; border-radius: 12px;
+    padding: 16px 32px; font-size: 15px; font-weight: 600; cursor: pointer;
+    font-family: 'Syne', sans-serif; transition: all 0.2s; letter-spacing: 0.01em;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+  }
+  .btn-submit:hover { background: var(--blue-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,92,255,0.35); }
+
+  /* FOOTER */
+  footer { background: var(--navy); padding: 48px 32px 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+  .footer-brand .logo { margin-bottom: 16px; }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: white; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.4); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .footer-admin-link {
+    font-size: 12px; color: rgba(255,255,255,0.2); text-decoration: none;
+    padding: 6px 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .footer-admin-link:hover { color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.3); }
+
+  /* FLOATING WA */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 56px; height: 56px; border-radius: 50%; background: #25d366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4); cursor: pointer;
+    text-decoration: none; transition: all 0.2s; border: none;
+    animation: floatIn 0.5s ease 1s both;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+  @keyframes floatIn { from{opacity:0;transform:scale(0.5)} to{opacity:1;transform:scale(1)} }
+  .wa-float svg { width: 30px; height: 30px; fill: white; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 100px; right: 28px; z-index: 9999;
+    background: var(--navy); color: white; padding: 14px 20px; border-radius: 12px;
+    font-size: 14px; font-weight: 500; transform: translateX(120%);
+    transition: transform 0.3s ease; box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 56px 20px; }
+    .hero { padding: 60px 20px; min-height: auto; }
+    .ai-showcase, .area-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    .trust-bar { gap: 20px; padding: 16px 20px; }
+    .hero-stats { gap: 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BAR -->
+<div class="emergency-bar" id="emergency-bar">
+  <span id="t-emergency">🚨 Spoed? Wij zijn 24/7 bereikbaar — </span><a href="tel:+31648956400">Bel direct: 064 895 6400</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 2C6.5 2 4 4.5 4 8c0 2.5 1.5 5 3 6.5L10 18l3-3.5c1.5-1.5 3-4 3-6.5 0-3.5-2.5-6-6-6z" fill="#1a5cff"/>
+        <circle cx="10" cy="8" r="2.5" fill="white"/>
+        <path d="M7 14.5V18h6v-3.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="logo-text">riool<span>no</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#services" id="nav-services">Diensten</a>
+    <a href="#pricing" id="nav-pricing">Tarieven</a>
+    <a href="#ai-feature" id="nav-ai">AI Rapport</a>
+    <a href="#contact" id="nav-contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="active" onclick="setLang('nl')" id="btn-nl">NL</button>
+      <button onclick="setLang('en')" id="btn-en">EN</button>
+    </div>
+    <a href="tel:+31648956400" class="btn-call">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C9.6 21 3 14.4 3 6c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      <span id="nav-call-text">Bel ons</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span id="t-badge">24/7 beschikbaar — ook 's nachts en in weekenden</span>
+    </div>
+    <h1 id="t-h1">Dé specialist in<br><span class="accent">rioolproblemen</span></h1>
+    <p id="t-hero-sub">Verstopte afvoer? Wij lossen het vakkundig en snel op. Toilet, gootsteen, douche, camera-inspecties en meer — direct inzetbaar in heel Den Haag en omgeving.</p>
+    <div class="hero-actions">
+      <a href="tel:+31648956400" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C9.6 21 3 14.4 3 6c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        <span id="t-cta1">Bel: 064 895 6400</span>
+      </a>
+      <a href="https://wa.me/31648956400?text=Hallo%2C%20ik%20heb%20een%20rioolprobleem%20en%20wil%20graag%20hulp." class="btn-wa" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">24<span>/7</span></div>
+        <div class="stat-label" id="t-stat1">Altijd bereikbaar</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">€60<span>,-</span></div>
+        <div class="stat-label" id="t-stat2">Voorrijkosten</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10<span>km</span></div>
+        <div class="stat-label" id="t-stat3">Gratis voorrijden</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span>±</span>1u</div>
+        <div class="stat-label" id="t-stat4">Reactietijd</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🏆</span><div class="trust-text"><strong id="t-trust1">KvK geregistreerd</strong> — 71221530</div></div>
+  <div class="trust-item"><span class="trust-icon">💶</span><div class="trust-text"><strong id="t-trust2">BTW-nummer</strong> — NL858629872B01</div></div>
+  <div class="trust-item"><span class="trust-icon">📍</span><div class="trust-text"><strong id="t-trust3">Den Haag</strong> — Van den Broekstraat 18</div></div>
+  <div class="trust-item"><span class="trust-icon">⚡</span><div class="trust-text" id="t-trust4"><strong>Spoedservice</strong> — direct inzetbaar</div></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section fade-up" id="services">
+  <div class="section-tag" id="t-services-tag">Onze diensten</div>
+  <h2 class="section-title" id="t-services-title">Wij lossen elke verstoppping op</h2>
+  <p class="section-sub" id="t-services-sub">Van toilet tot straatkolk — snel, vakkundig en netjes achtergelaten.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-emoji">🚽</span>
+      <div class="service-name" id="t-s1">Toilet</div>
+      <div class="service-desc" id="t-s1d">Verstopte toiletten direct verholpen</div>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🍽️</span>
+      <div class="service-name" id="t-s2">Gootsteen</div>
+      <div class="service-desc" id="t-s2d">Keuken- en spoelgoten vrijgemaakt</div>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🚿</span>
+      <div class="service-name" id="t-s3">Douche / Bad</div>
+      <div class="service-desc" id="t-s3d">Afvoerproblemen in badkamer</div>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🪣</span>
+      <div class="service-name" id="t-s4">Wastafel</div>
+      <div class="service-desc" id="t-s4d">Verstopte wastafels en sifons</div>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🫧</span>
+      <div class="service-name" id="t-s5">Wasmachine</div>
+      <div class="service-desc" id="t-s5d">Afvoer wasmachine en droger</div>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🔵</span>
+      <div class="service-name" id="t-s6">Straatkolken</div>
+      <div class="service-desc" id="t-s6d">Buitenriolering en kolken</div>
+    </div>
+  </div>
+  <div class="extra-grid">
+    <div class="extra-card">
+      <div class="extra-icon">🔍</div>
+      <div>
+        <div class="extra-title" id="t-e1">Camera-inspectie</div>
+        <div class="extra-desc" id="t-e1d">Professionele diagnose van uw riolering met moderne cameratechniek. Ideaal voor verborgen lekkages en verstoppingen.</div>
+      </div>
+    </div>
+    <div class="extra-card">
+      <div class="extra-icon">🔧</div>
+      <div>
+        <div class="extra-title" id="t-e2">Reparatie & vervanging</div>
+        <div class="extra-desc" id="t-e2d">Van kleine reparaties tot volledige rioolvervanging. Eerst een offerte, dan pas aan de slag.</div>
+      </div>
+    </div>
+    <div class="extra-card">
+      <div class="extra-icon">🧹</div>
+      <div>
+        <div class="extra-title" id="t-e3">Dakgootreiniging</div>
+        <div class="extra-desc" id="t-e3d">Verstopte dakgoten reinigen voordat ze schade veroorzaken. Preventief of bij acute problemen.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI FEATURE -->
+<section class="ai-section fade-up" id="ai-feature">
+  <div class="section-tag" id="t-ai-tag">Nieuw — AI technologie</div>
+  <h2 class="section-title" id="t-ai-title">Professioneel rapport,<br>direct na de klus</h2>
+  <p class="section-sub" id="t-ai-sub">Maak voor- en nafoto's, en onze AI schrijft automatisch een professioneel werkrapport inclusief factuur — direct te delen via WhatsApp of e-mail.</p>
+  <div class="ai-showcase">
+    <div class="ai-steps">
+      <div class="ai-step">
+        <div class="ai-step-num">1</div>
+        <div class="ai-step-body">
+          <h4 id="t-ai1">Foto's maken op locatie</h4>
+          <p id="t-ai1d">Voor-, tijdens- en nafoto's direct vanuit de app. Werkt op iedere smartphone.</p>
+        </div>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step-num">2</div>
+        <div class="ai-step-body">
+          <h4 id="t-ai2">AI analyseert en schrijft</h4>
+          <p id="t-ai2d">De AI beschrijft het probleem, de werkzaamheden en het resultaat — professioneel en in uw taal.</p>
+        </div>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step-num">3</div>
+        <div class="ai-step-body">
+          <h4 id="t-ai3">Factuur + rapport in één PDF</h4>
+          <p id="t-ai3d">Inclusief BTW-berekening, bedrijfslogo, foto's en werkbeschrijving. Print-klaar of digitaal.</p>
+        </div>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step-num">4</div>
+        <div class="ai-step-body">
+          <h4 id="t-ai4">Versturen via WhatsApp of e-mail</h4>
+          <p id="t-ai4d">Één tik: PDF naar de klant gestuurd. Altijd een professionele indruk.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ai-mockup">
+      <div class="ai-mockup-header">
+        <div class="ai-dot" style="background:#ff5f57"></div>
+        <div class="ai-dot" style="background:#febc2e"></div>
+        <div class="ai-dot" style="background:#28c840"></div>
+        <div class="ai-mockup-title" style="margin-left:8px;">AI Rapport — Klus #2024-047</div>
+      </div>
+      <div class="photo-grid">
+        <div class="photo-thumb before"><div class="photo-thumb-icon">📷</div>Voor</div>
+        <div class="photo-thumb during"><div class="photo-thumb-icon">⚙️</div>Tijdens</div>
+        <div class="photo-thumb after"><div class="photo-thumb-icon">✅</div>Na</div>
+      </div>
+      <div class="ai-typing">
+        <strong>AI Werkrapport</strong>
+        Bij aankomst werd een ernstige verstopping in de hoofdafvoer geconstateerd. Na camera-inspectie bleek vetophoping de oorzaak. Riool vrijgemaakt met hogedrukreiniger. Afvoer loopt volledig vrij. ✓
+      </div>
+      <div class="ai-share-btns">
+        <button class="ai-share-btn wa" onclick="showToast('📱 Demo: PDF gedownload + WhatsApp geopend!')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </button>
+        <button class="ai-share-btn em" onclick="showToast('📧 Demo: E-mail met PDF geopend!')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          E-mail
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section fade-up" id="pricing">
+  <div class="section-tag" id="t-pricing-tag">Tarieven</div>
+  <h2 class="section-title" id="t-pricing-title">Transparante prijzen</h2>
+  <p class="section-sub" id="t-pricing-sub">Geen verrassingen achteraf. Alles inclusief BTW, helder gecommuniceerd.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-label" id="t-p1l">Voorrijkosten</div>
+      <div class="price-amount">€60 <small>incl. btw</small></div>
+      <div class="price-note" id="t-p1n">Tot 10 km gratis. Daarna per km.</div>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">MEEST GEKOZEN</div>
+      <div class="price-label" id="t-p2l">Starttarief eerste uur</div>
+      <div class="price-amount">€130 <small>incl. btw</small></div>
+      <div class="price-note" id="t-p2n">Inclusief voorrijkosten. Direct aan de slag.</div>
+    </div>
+    <div class="price-card">
+      <div class="price-label" id="t-p3l">Rioolvervanging</div>
+      <div class="price-amount" id="t-p3a">Op offerte</div>
+      <div class="price-note" id="t-p3n">Altijd eerst een vrijblijvende offerte. Geen verplichtingen.</div>
+    </div>
+    <div class="price-card">
+      <div class="price-label" id="t-p4l">Camera-inspectie</div>
+      <div class="price-amount" id="t-p4a">Op aanvraag</div>
+      <div class="price-note" id="t-p4n">Inclusief digitaal rapport en foto's.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section fade-up">
+  <div class="section-tag" id="t-reviews-tag">Beoordelingen</div>
+  <h2 class="section-title" id="t-reviews-title">Wat klanten zeggen</h2>
+  <p class="section-sub" id="t-reviews-sub">Eerlijke ervaringen van echte klanten.</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text" id="t-r1">"Uitstekende ervaring met dit bedrijf. Het probleem werd snel opgelost en alles werd netjes achtergelaten. Vriendelijke en betrouwbare service. Absoluut aan te bevelen!"</div>
+      <div class="review-author">
+        <div class="review-avatar">AR</div>
+        <div><div class="review-name">Arthur R.</div><div class="review-date">Januari 2026</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text" id="t-r2">"Snelle en vakkundige hulp bij een verstopping. Goede service en vriendelijk personeel. Aanrader!"</div>
+      <div class="review-author">
+        <div class="review-avatar">AL</div>
+        <div><div class="review-name">Aldi L.</div><div class="review-date">Januari 2026</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text" id="t-r3">"'s Avonds laat nog geholpen met een spoedsituatie. Binnen een uur ter plaatse en probleem opgelost. Top!"</div>
+      <div class="review-author">
+        <div class="review-avatar">MK</div>
+        <div><div class="review-name">M. Kowalski</div><div class="review-date">December 2025</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="area-section fade-up">
+  <div class="area-grid">
+    <div>
+      <div class="section-tag" id="t-area-tag">Werkgebied</div>
+      <h2 class="section-title" id="t-area-title">Actief in Den Haag en omgeving</h2>
+      <p class="section-sub" id="t-area-sub">Snel ter plaatse in heel Den Haag en de regio.</p>
+      <div class="area-list">
+        <div class="area-item"><div class="area-check">✓</div><div class="area-item-text">Den Haag</div></div>
+        <div class="area-item"><div class="area-check">✓</div><div class="area-item-text">Delft</div></div>
+        <div class="area-item"><div class="area-check">✓</div><div class="area-item-text">Zoetermeer</div></div>
+        <div class="area-item"><div class="area-check">✓</div><div class="area-item-text">Rijswijk</div></div>
+        <div class="area-item"><div class="area-check">✓</div><div class="area-item-text">Westland</div></div>
+        <div class="area-item"><div class="area-check">✓</div><div class="area-item-text" id="t-area-more">En omliggende gemeenten</div></div>
+      </div>
+    </div>
+    <div class="area-map">
+      <div class="area-map-visual">🗺️</div>
+      <div class="area-tags">
+        <span class="area-tag">Den Haag</span>
+        <span class="area-tag">Delft</span>
+        <span class="area-tag">Zoetermeer</span>
+        <span class="area-tag">Rijswijk</span>
+        <span class="area-tag">Westland</span>
+        <span class="area-tag">+10km radius</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section fade-up" id="contact">
+  <div class="section-tag" id="t-contact-tag">Contact</div>
+  <h2 class="section-title" id="t-contact-title">Neem contact op</h2>
+  <p class="section-sub" id="t-contact-sub">Direct bellen gaat het snelst bij spoed. Voor offertes kunt u ook het formulier gebruiken.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📞</div>
+        <div>
+          <div class="contact-info-label" id="t-ci1l">Telefoon</div>
+          <div class="contact-info-value"><a href="tel:+31648956400">064 895 6400</a></div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📧</div>
+        <div>
+          <div class="contact-info-label" id="t-ci2l">E-mail</div>
+          <div class="contact-info-value"><a href="mailto:info@rioolno.nl">info@rioolno.nl</a></div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📍</div>
+        <div>
+          <div class="contact-info-label" id="t-ci3l">Adres</div>
+          <div class="contact-info-value">Van den Broekstraat 18<br>2523XJ Den Haag</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">🕐</div>
+        <div>
+          <div class="contact-info-label" id="t-ci4l">Beschikbaarheid</div>
+          <div class="contact-info-value" id="t-ci4v">24/7 — ook 's nachts en weekenden</div>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label id="t-fn">Voornaam</label>
+          <input type="text" id="t-fn-ph" placeholder="Jan">
+        </div>
+        <div class="form-group">
+          <label id="t-ln">Achternaam</label>
+          <input type="text" placeholder="de Vries">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label id="t-phone">Telefoon</label>
+          <input type="tel" placeholder="06 12 34 56 78">
+        </div>
+        <div class="form-group">
+          <label id="t-email-l">E-mail</label>
+          <input type="email" placeholder="jan@email.nl">
+        </div>
+      </div>
+      <div class="form-group">
+        <label id="t-address-l">Adres (klus locatie)</label>
+        <input type="text" placeholder="Straatnaam 12, Den Haag">
+      </div>
+      <div class="form-group">
+        <label id="t-problem-l">Probleem type</label>
+        <select>
+          <option id="t-prob0">Selecteer een probleem...</option>
+          <option id="t-prob1">Verstopt toilet</option>
+          <option id="t-prob2">Verstopte gootsteen</option>
+          <option id="t-prob3">Verstopte douche/bad</option>
+          <option id="t-prob4">Verstopte wastafel</option>
+          <option id="t-prob5">Camera-inspectie</option>
+          <option id="t-prob6">Rioolreparatie / vervanging</option>
+          <option id="t-prob7">Anders</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label id="t-urgency-l">Urgentie</label>
+        <div class="urgency-group">
+          <button type="button" class="urgency-btn" onclick="setUrgency(this)" id="t-u1">Spoed (vandaag)</button>
+          <button type="button" class="urgency-btn" onclick="setUrgency(this)" id="t-u2">Snel (deze week)</button>
+          <button type="button" class="urgency-btn active" onclick="setUrgency(this)" id="t-u3">Offerte aanvragen</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label id="t-msg-l">Omschrijving</label>
+        <textarea id="t-msg-ph" placeholder="Beschrijf het probleem..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        <span id="t-submit">Verstuur aanvraag</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 2C6.5 2 4 4.5 4 8c0 2.5 1.5 5 3 6.5L10 18l3-3.5c1.5-1.5 3-4 3-6.5 0-3.5-2.5-6-6-6z" fill="#1a5cff"/><circle cx="10" cy="8" r="2.5" fill="white"/><path d="M7 14.5V18h6v-3.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="logo-text" style="color:white">riool<span>no</span></span>
+      </a>
+      <p id="t-footer-desc">Dé specialist in rioolproblemen. 24/7 bereikbaar in Den Haag en omgeving.</p>
+    </div>
+    <div class="footer-col">
+      <h4 id="t-footer-services">Diensten</h4>
+      <a href="#services" id="t-fs1">Ontstoppen</a>
+      <a href="#services" id="t-fs2">Camera-inspectie</a>
+      <a href="#services" id="t-fs3">Rioolreparatie</a>
+      <a href="#services" id="t-fs4">Dakgootreiniging</a>
+    </div>
+    <div class="footer-col">
+      <h4 id="t-footer-contact">Contact</h4>
+      <a href="tel:+31648956400">064 895 6400</a>
+      <a href="mailto:info@rioolno.nl">info@rioolno.nl</a>
+      <a href="https://wa.me/31648956400" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="t-footer-copy">© 2026 Rioolno / Nonstopontstopt · KvK 71221530 · BTW NL858629872B01</p>
+    <a href="admin.html" class="footer-admin-link">Medewerker login →</a>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/31648956400?text=Hallo%2C%20ik%20heb%20een%20rioolprobleem%20en%20wil%20graag%20hulp." class="wa-float" target="_blank" title="WhatsApp ons">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const T = {
+  nl: {
+    'emergency-bar': '🚨 Spoed? Wij zijn 24/7 bereikbaar — ',
+    'nav-services': 'Diensten','nav-pricing': 'Tarieven','nav-ai': 'AI Rapport','nav-contact': 'Contact',
+    'nav-call-text': 'Bel ons',
+    'lang': 'nl',
+    't-badge': "24/7 beschikbaar — ook 's nachts en in weekenden",
+    't-h1-1': 'Dé specialist in', 't-h1-accent': 'rioolproblemen',
+    't-hero-sub': "Verstopte afvoer? Wij lossen het vakkundig en snel op. Toilet, gootsteen, douche, camera-inspecties en meer — direct inzetbaar in heel Den Haag en omgeving.",
+    't-cta1': 'Bel: 064 895 6400',
+    't-stat1': 'Altijd bereikbaar','t-stat2': 'Voorrijkosten','t-stat3': 'Gratis voorrijden','t-stat4': 'Reactietijd',
+    't-trust1': 'KvK geregistreerd','t-trust2': 'BTW-nummer','t-trust3': 'Den Haag','t-trust4': '<strong>Spoedservice</strong> — direct inzetbaar',
+    't-services-tag': 'Onze diensten','t-services-title': 'Wij lossen elke verstoppping op',
+    't-services-sub': 'Van toilet tot straatkolk — snel, vakkundig en netjes achtergelaten.',
+    't-s1': 'Toilet','t-s1d': 'Verstopte toiletten direct verholpen',
+    't-s2': 'Gootsteen','t-s2d': 'Keuken- en spoelgoten vrijgemaakt',
+    't-s3': 'Douche / Bad','t-s3d': 'Afvoerproblemen in badkamer',
+    't-s4': 'Wastafel','t-s4d': 'Verstopte wastafels en sifons',
+    't-s5': 'Wasmachine','t-s5d': 'Afvoer wasmachine en droger',
+    't-s6': 'Straatkolken','t-s6d': 'Buitenriolering en kolken',
+    't-e1': 'Camera-inspectie','t-e1d': 'Professionele diagnose van uw riolering met moderne cameratechniek. Ideaal voor verborgen lekkages en verstoppingen.',
+    't-e2': 'Reparatie & vervanging','t-e2d': 'Van kleine reparaties tot volledige rioolvervanging. Eerst een offerte, dan pas aan de slag.',
+    't-e3': 'Dakgootreiniging','t-e3d': 'Verstopte dakgoten reinigen voordat ze schade veroorzaken. Preventief of bij acute problemen.',
+    't-ai-tag': 'Nieuw — AI technologie','t-ai-title': 'Professioneel rapport,<br>direct na de klus',
+    't-ai-sub': 'Maak voor- en nafoto\'s, en onze AI schrijft automatisch een professioneel werkrapport inclusief factuur — direct te delen via WhatsApp of e-mail.',
+    't-ai1': "Foto's maken op locatie",'t-ai1d': "Voor-, tijdens- en nafoto's direct vanuit de app. Werkt op iedere smartphone.",
+    't-ai2': 'AI analyseert en schrijft','t-ai2d': 'De AI beschrijft het probleem, de werkzaamheden en het resultaat — professioneel en in uw taal.',
+    't-ai3': 'Factuur + rapport in één PDF','t-ai3d': 'Inclusief BTW-berekening, bedrijfslogo, foto\'s en werkbeschrijving. Print-klaar of digitaal.',
+    't-ai4': 'Versturen via WhatsApp of e-mail','t-ai4d': 'Één tik: PDF naar de klant gestuurd. Altijd een professionele indruk.',
+    't-pricing-tag': 'Tarieven','t-pricing-title': 'Transparante prijzen',
+    't-pricing-sub': 'Geen verrassingen achteraf. Alles inclusief BTW, helder gecommuniceerd.',
+    't-p1l': 'Voorrijkosten','t-p1n': 'Tot 10 km gratis. Daarna per km.',
+    't-p2l': 'Starttarief eerste uur','t-p2n': 'Inclusief voorrijkosten. Direct aan de slag.',
+    't-p3l': 'Rioolvervanging','t-p3a': 'Op offerte','t-p3n': 'Altijd eerst een vrijblijvende offerte. Geen verplichtingen.',
+    't-p4l': 'Camera-inspectie','t-p4a': 'Op aanvraag','t-p4n': 'Inclusief digitaal rapport en foto\'s.',
+    't-reviews-tag': 'Beoordelingen','t-reviews-title': 'Wat klanten zeggen','t-reviews-sub': 'Eerlijke ervaringen van echte klanten.',
+    't-r1': '"Uitstekende ervaring met dit bedrijf. Het probleem werd snel opgelost en alles werd netjes achtergelaten. Vriendelijke en betrouwbare service. Absoluut aan te bevelen!"',
+    't-r2': '"Snelle en vakkundige hulp bij een verstopping. Goede service en vriendelijk personeel. Aanrader!"',
+    't-r3': '"\'s Avonds laat nog geholpen met een spoedsituatie. Binnen een uur ter plaatse en probleem opgelost. Top!"',
+    't-area-tag': 'Werkgebied','t-area-title': 'Actief in Den Haag en omgeving',
+    't-area-sub': 'Snel ter plaatse in heel Den Haag en de regio.',
+    't-area-more': 'En omliggende gemeenten',
+    't-contact-tag': 'Contact','t-contact-title': 'Neem contact op',
+    't-contact-sub': 'Direct bellen gaat het snelst bij spoed. Voor offertes kunt u ook het formulier gebruiken.',
+    't-ci1l': 'Telefoon','t-ci2l': 'E-mail','t-ci3l': 'Adres','t-ci4l': 'Beschikbaarheid',
+    't-ci4v': "24/7 — ook 's nachts en weekenden",
+    't-fn': 'Voornaam','t-ln': 'Achternaam','t-phone': 'Telefoon','t-email-l': 'E-mail',
+    't-address-l': 'Adres (klus locatie)','t-problem-l': 'Probleem type',
+    't-prob0': 'Selecteer een probleem...','t-prob1': 'Verstopt toilet','t-prob2': 'Verstopte gootsteen',
+    't-prob3': 'Verstopte douche/bad','t-prob4': 'Verstopte wastafel','t-prob5': 'Camera-inspectie',
+    't-prob6': 'Rioolreparatie / vervanging','t-prob7': 'Anders',
+    't-urgency-l': 'Urgentie','t-u1': 'Spoed (vandaag)','t-u2': 'Snel (deze week)','t-u3': 'Offerte aanvragen',
+    't-msg-l': 'Omschrijving','t-msg-ph': 'Beschrijf het probleem...','t-submit': 'Verstuur aanvraag',
+    't-footer-desc': 'Dé specialist in rioolproblemen. 24/7 bereikbaar in Den Haag en omgeving.',
+    't-footer-services': 'Diensten','t-footer-contact': 'Contact',
+    't-fs1': 'Ontstoppen','t-fs2': 'Camera-inspectie','t-fs3': 'Rioolreparatie','t-fs4': 'Dakgootreiniging',
+    't-footer-copy': '© 2026 Rioolno / Nonstopontstopt · KvK 71221530 · BTW NL858629872B01',
+  },
+  en: {
+    'emergency-bar': '🚨 Emergency? We are available 24/7 — ',
+    'nav-services': 'Services','nav-pricing': 'Pricing','nav-ai': 'AI Report','nav-contact': 'Contact',
+    'nav-call-text': 'Call us',
+    't-badge': '24/7 available — including nights and weekends',
+    't-h1-1': 'The specialist in', 't-h1-accent': 'drain problems',
+    't-hero-sub': 'Blocked drain? We solve it professionally and fast. Toilet, sink, shower, camera inspections and more — available throughout The Hague and surroundings.',
+    't-cta1': 'Call: 064 895 6400',
+    't-stat1': 'Always available','t-stat2': 'Call-out fee','t-stat3': 'Free within 10km','t-stat4': 'Response time',
+    't-trust1': 'KvK registered','t-trust2': 'VAT number','t-trust3': 'The Hague','t-trust4': '<strong>Emergency service</strong> — immediately available',
+    't-services-tag': 'Our services','t-services-title': 'We clear every blockage',
+    't-services-sub': 'From toilet to street drain — fast, professional and tidy.',
+    't-s1': 'Toilet','t-s1d': 'Blocked toilets cleared immediately',
+    't-s2': 'Kitchen sink','t-s2d': 'Kitchen and utility sinks unblocked',
+    't-s3': 'Shower / Bath','t-s3d': 'Bathroom drainage problems',
+    't-s4': 'Washbasin','t-s4d': 'Blocked basins and S-traps',
+    't-s5': 'Washing machine','t-s5d': 'Washing machine & dryer drainage',
+    't-s6': 'Street drains','t-s6d': 'Outdoor sewage and street drains',
+    't-e1': 'Camera inspection','t-e1d': 'Professional diagnosis of your sewer with modern camera technology. Ideal for hidden leaks and blockages.',
+    't-e2': 'Repair & replacement','t-e2d': 'From small repairs to full sewer replacement. Always a quote first, then we get started.',
+    't-e3': 'Gutter cleaning','t-e3d': 'Clear blocked gutters before they cause damage. Preventive or emergency.',
+    't-ai-tag': 'New — AI technology','t-ai-title': 'Professional report,<br>right after the job',
+    't-ai-sub': "Take before and after photos, and our AI automatically writes a professional job report including invoice — ready to share via WhatsApp or email.",
+    't-ai1': 'Take photos on-site','t-ai1d': 'Before, during and after photos directly from the app. Works on any smartphone.',
+    't-ai2': 'AI analyses and writes','t-ai2d': 'The AI describes the problem, work done and result — professionally and in your language.',
+    't-ai3': 'Invoice + report in one PDF','t-ai3d': 'Including VAT calculation, company logo, photos and work description. Print-ready or digital.',
+    't-ai4': 'Send via WhatsApp or email','t-ai4d': 'One tap: PDF sent to the client. Always a professional impression.',
+    't-pricing-tag': 'Pricing','t-pricing-title': 'Transparent prices',
+    't-pricing-sub': 'No surprises afterwards. Everything including VAT, clearly communicated.',
+    't-p1l': 'Call-out fee','t-p1n': 'Free up to 10 km. Then per km.',
+    't-p2l': 'Starting rate first hour','t-p2n': 'Including call-out fee. Ready to start immediately.',
+    't-p3l': 'Sewer replacement','t-p3a': 'On quote','t-p3n': 'Always a free quote first. No obligations.',
+    't-p4l': 'Camera inspection','t-p4a': 'On request','t-p4n': 'Including digital report and photos.',
+    't-reviews-tag': 'Reviews','t-reviews-title': 'What customers say','t-reviews-sub': 'Honest experiences from real customers.',
+    't-r1': '"Excellent experience with this company. The problem was solved quickly and everything was left neat and tidy. Friendly and reliable service. Highly recommended!"',
+    't-r2': '"Quick and professional help with a blockage. Good service and friendly staff. Recommended!"',
+    't-r3': '"Got help late in the evening with an emergency. On-site within an hour and problem solved. Great!"',
+    't-area-tag': 'Service area','t-area-title': 'Active in The Hague and surroundings',
+    't-area-sub': 'Quick to arrive throughout The Hague and the region.',
+    't-area-more': 'And surrounding municipalities',
+    't-contact-tag': 'Contact','t-contact-title': 'Get in touch',
+    't-contact-sub': 'Calling is fastest in an emergency. For quotes you can also use the form.',
+    't-ci1l': 'Phone','t-ci2l': 'Email','t-ci3l': 'Address','t-ci4l': 'Availability',
+    't-ci4v': '24/7 — including nights and weekends',
+    't-fn': 'First name','t-ln': 'Last name','t-phone': 'Phone','t-email-l': 'Email',
+    't-address-l': 'Address (job location)','t-problem-l': 'Problem type',
+    't-prob0': 'Select a problem...','t-prob1': 'Blocked toilet','t-prob2': 'Blocked kitchen sink',
+    't-prob3': 'Blocked shower/bath','t-prob4': 'Blocked washbasin','t-prob5': 'Camera inspection',
+    't-prob6': 'Sewer repair / replacement','t-prob7': 'Other',
+    't-urgency-l': 'Urgency','t-u1': 'Emergency (today)','t-u2': 'Soon (this week)','t-u3': 'Request quote',
+    't-msg-l': 'Description','t-msg-ph': 'Describe the problem...','t-submit': 'Send request',
+    't-footer-desc': 'The specialist in drain problems. 24/7 available in The Hague and surroundings.',
+    't-footer-services': 'Services','t-footer-contact': 'Contact',
+    't-fs1': 'Drain clearing','t-fs2': 'Camera inspection','t-fs3': 'Sewer repair','t-fs4': 'Gutter cleaning',
+    't-footer-copy': '© 2026 Rioolno / Nonstopontstopt · KvK 71221530 · VAT NL858629872B01',
+  }
+};
+
+let lang = 'nl';
+function setLang(l) {
+  lang = l;
+  document.getElementById('btn-nl').classList.toggle('active', l === 'nl');
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.documentElement.lang = l;
+  const d = T[l];
+  Object.keys(d).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.tagName === 'INPUT' && el.type !== 'submit') el.placeholder = d[id];
+    else if (el.tagName === 'TEXTAREA') el.placeholder = d[id];
+    else el.innerHTML = d[id];
+  });
+  const eb = document.getElementById('emergency-bar');
+  eb.innerHTML = d['emergency-bar'] + '<a href="tel:+31648956400">' + (l === 'nl' ? 'Bel direct: 064 895 6400' : 'Call now: 064 895 6400') + '</a>';
+}
+
+function setUrgency(btn) {
+  document.querySelectorAll('.urgency-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  showToast(lang === 'nl' ? '✅ Aanvraag verzonden! Wij nemen snel contact op.' : '✅ Request sent! We will contact you shortly.');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// Scroll animations
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
